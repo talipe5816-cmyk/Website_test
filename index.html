@@ -263,10 +263,10 @@
   }
   .card-media img {
     width: 100%; height: 100%; object-fit: cover;
-    filter: saturate(.45) brightness(.66) contrast(1.1) sepia(.12);
+    filter: saturate(.85) brightness(.88) contrast(1.05);
     transform: scale(1.06); transition: transform 1.8s var(--ease), filter 1.8s var(--ease);
   }
-  .card:hover .card-media img { transform: scale(1.0); filter: saturate(.6) brightness(.76) contrast(1.1) sepia(.12); }
+  .card:hover .card-media img { transform: scale(1.0); filter: saturate(.95) brightness(1) contrast(1.05); }
   .card-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10, 10, 10, .7)); pointer-events: none; }
   .card-index { position: absolute; left: 24px; bottom: 20px; z-index: 1; font-size: 10px; letter-spacing: .5em; color: var(--gold); }
   .card-body { display: grid; grid-template-columns: 1fr; gap: 28px; padding-top: 32px; border-top: 1px solid var(--gold-faint); margin-top: 0; }
@@ -619,7 +619,7 @@
         <article class="card" aria-labelledby="m2">
           <figure class="card-media">
             <img loading="lazy" src="images/vantor.webp"
-                 alt="Vantor GT in midnight sapphire, side view in a dark studio" onerror="this.remove()">
+                 alt="Vantor GT in midnight sapphire with gold accents, front three-quarter view in a dark studio" onerror="this.remove()">
             <span class="card-index">II / III</span>
           </figure>
           <div class="card-body">
@@ -643,7 +643,7 @@
         <article class="card" aria-labelledby="m3">
           <figure class="card-media">
             <img loading="lazy" src="images/eclipse.webp"
-                 alt="Eclipse Noir in black with gold detailing, headlamp and front wheel in shadow" onerror="this.remove()">
+                 alt="Eclipse Noir in black, outlined by a thin rim of gold light, rear three-quarter view" onerror="this.remove()">
             <span class="card-index">III / III</span>
           </figure>
           <div class="card-body">
