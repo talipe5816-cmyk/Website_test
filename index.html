@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://images.unsplash.com">
 <style>
   :root {
     --black: #0A0A0A;
@@ -197,7 +196,7 @@
   }
   .hero-media img {
     width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%;
-    filter: saturate(.5) brightness(.62) contrast(1.12) sepia(.14);
+    filter: saturate(.8) brightness(.62) contrast(1.08);
     animation: kenburns 28s var(--ease) infinite alternate;
   }
   @keyframes kenburns { from { transform: scale(1.12) translateX(1.5%); } to { transform: scale(1.02) translateX(-1.5%); } }
@@ -214,6 +213,8 @@
       linear-gradient(180deg, rgba(10, 10, 10, .65) 0%, transparent 28%, transparent 62%, var(--black) 100%);
   }
   .hero-content { position: relative; z-index: 2; display: grid; justify-items: center; padding-inline: var(--gutter); }
+  /* Soft dark halo so the wordmark stays legible over the car */
+  .hero-content::before { content: ""; position: absolute; inset: -30% -20%; z-index: -1; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(10, 10, 10, .72), rgba(10, 10, 10, .35) 55%, transparent 75%); pointer-events: none; }
   .hero-mark { width: min(84vw, 760px); height: auto; color: var(--ivory); }
   .hero-tag {
     margin: 40px 0 56px; font-family: var(--serif); font-style: italic; font-weight: 300;
@@ -301,10 +302,12 @@
       linear-gradient(180deg, #121110, #0c0c0b 70%, #0f0e0d);
     border: 1px solid var(--gold-faint);
   }
-  .stage::before { content: ""; position: absolute; left: 8%; right: 8%; top: 79%; height: 1px; background: linear-gradient(90deg, transparent, rgba(201, 169, 110, .22), transparent); }
-  .car { width: 92%; height: auto; overflow: visible; }
-  .car stop { transition: stop-color 900ms var(--ease); }
-  .car .spokes, .car .caliper { transition: fill 900ms var(--ease); }
+    .paint-stack { position: absolute; inset: 0; }
+  .paint-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; transition: opacity 1100ms var(--ease); filter: brightness(.9) contrast(1.05); }
+  .paint-img.is-on { opacity: 1; }
+  .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 55%, transparent 55%, rgba(10, 10, 10, .75)); }
+  .stage-label, .interior-chip, .wheel-chip { z-index: 1; }
+  .wheel-chip { position: absolute; right: calc(20px + clamp(72px, 12%, 120px) + 14px); bottom: 20px; width: clamp(44px, 7%, 72px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--w0, #d9bf8a), var(--w1, #a88b55) 60%, var(--w2, #4f3f22)); box-shadow: inset 0 0 0 6px rgba(0,0,0,.35), 0 0 0 1px var(--gold-faint); transition: background 900ms var(--ease); }
   .stage-label { position: absolute; left: 24px; top: 20px; font-size: 10px; letter-spacing: .44em; text-transform: uppercase; color: var(--ivory-3); }
   .interior-chip { position: absolute; right: 20px; bottom: 20px; width: clamp(72px, 12%, 120px); aspect-ratio: 1; border: 1px solid var(--gold-faint); }
   .interior-chip rect.base { transition: fill 900ms var(--ease); }
@@ -544,8 +547,8 @@
   <!-- ============ Hero ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-media" data-parallax="0.28">
-      <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=2400&q=80"
-           alt="A dark grand-touring coupé resting in low, raking studio light"
+      <img src="images/hero.webp"
+           alt="A midnight-blue Aurelion coupé with hand-gilded dragon livery and gold wheels, in a dark studio"
            fetchpriority="high" onerror="this.remove()">
     </div>
     <div class="hero-light" aria-hidden="true"></div>
@@ -591,8 +594,8 @@
       <div class="track" tabindex="0" aria-label="Models, scroll to browse">
         <article class="card" aria-labelledby="m1">
           <figure class="card-media">
-            <img loading="lazy" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1800&q=80"
-                 alt="Solenne grand tourer in shadow, its long bonnet catching a single strip of light" onerror="this.remove()">
+            <img loading="lazy" src="images/solenne.webp"
+                 alt="Solenne in gloss black, front three-quarter view in a private gallery" onerror="this.remove()">
             <span class="card-index">I / III</span>
           </figure>
           <div class="card-body">
@@ -615,8 +618,8 @@
 
         <article class="card" aria-labelledby="m2">
           <figure class="card-media">
-            <img loading="lazy" src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1800&q=80"
-                 alt="Vantor GT in a dark studio, low and wide, lit from the front quarter" onerror="this.remove()">
+            <img loading="lazy" src="images/vantor.webp"
+                 alt="Vantor GT from behind, its thin red light blade and sculpted diffuser" onerror="this.remove()">
             <span class="card-index">II / III</span>
           </figure>
           <div class="card-body">
@@ -639,8 +642,8 @@
 
         <article class="card" aria-labelledby="m3">
           <figure class="card-media">
-            <img loading="lazy" src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1800&q=80"
-                 alt="Eclipse Noir, a black hypercar almost lost in darkness, outlined by a thin rim of light" onerror="this.remove()">
+            <img loading="lazy" src="images/eclipse.webp"
+                 alt="Eclipse Noir with a fixed rear wing, parked on a country road beneath falling blossom" onerror="this.remove()">
             <span class="card-index">III / III</span>
           </figure>
           <div class="card-body">
@@ -675,75 +678,15 @@
 
       <div class="atelier-grid" style="margin-top:clamp(56px,7vw,96px)">
         <div class="stage reveal" aria-hidden="true">
-          <span class="stage-label">Aurelion · Side elevation</span>
-          <svg class="car" viewBox="30 92 760 196" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-                <stop offset="0" id="p0" stop-color="#e3cfa4"/>
-                <stop offset=".34" id="p1" stop-color="#b89c6e"/>
-                <stop offset=".72" id="p2" stop-color="#5e4c31"/>
-                <stop offset="1" id="p3" stop-color="#1a150e"/>
-              </linearGradient>
-              <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#F2EDE4" stop-opacity="0"/>
-                <stop offset=".45" stop-color="#F2EDE4" stop-opacity=".35"/>
-                <stop offset=".6" stop-color="#F2EDE4" stop-opacity=".05"/>
-                <stop offset="1" stop-color="#F2EDE4" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#2a2925"/>
-                <stop offset=".55" stop-color="#0c0c0c"/>
-                <stop offset="1" stop-color="#050505"/>
-              </linearGradient>
-              <linearGradient id="lower" x1="0" y1="0" x2="0" y2="1">
-                <stop offset=".55" stop-color="#000" stop-opacity="0"/>
-                <stop offset="1" stop-color="#000" stop-opacity=".65"/>
-              </linearGradient>
-              <radialGradient id="rim" cx=".42" cy=".38" r=".7">
-                <stop offset="0" id="w0" stop-color="#d9bf8a"/>
-                <stop offset=".7" id="w1" stop-color="#a88b55"/>
-                <stop offset="1" id="w2" stop-color="#4f3f22"/>
-              </radialGradient>
-              <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
-              <g id="spoke"><path d="M-2.6,-9 L-1.6,-33 L1.6,-33 L2.6,-9 Z"/></g>
-              <g id="wheel">
-                <circle r="49" fill="#070707"/>
-                <circle r="46" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
-                <circle r="37" fill="url(#rim)"/>
-                <circle r="30" fill="#0b0b0b" opacity=".55"/>
-                <g class="caliper"><path d="M-22,-20 A30,30 0 0 1 8,-29 L6,-22 A23,23 0 0 0 -16,-15 Z"/></g>
-                <g class="spokes">
-                  <use href="#spoke" transform="rotate(4)"/><use href="#spoke" transform="rotate(-4)"/>
-                  <use href="#spoke" transform="rotate(76)"/><use href="#spoke" transform="rotate(68)"/>
-                  <use href="#spoke" transform="rotate(148)"/><use href="#spoke" transform="rotate(140)"/>
-                  <use href="#spoke" transform="rotate(220)"/><use href="#spoke" transform="rotate(212)"/>
-                  <use href="#spoke" transform="rotate(292)"/><use href="#spoke" transform="rotate(284)"/>
-                </g>
-                <circle r="9" fill="url(#rim)"/>
-                <circle r="4" fill="#0a0a0a"/>
-              </g>
-            </defs>
-            <ellipse cx="410" cy="273" rx="370" ry="9" fill="#000" filter="url(#soft)" opacity=".95"/>
-            <ellipse cx="410" cy="274" rx="260" ry="3" fill="#C9A96E" opacity=".08" filter="url(#soft)"/>
-            <!-- body -->
-            <path d="M48,198 C48,183 56,172 82,168 C140,162 200,158 252,151 C300,129 350,117 410,115 C462,114 502,124 542,147 C602,157 680,163 736,171 C761,175 772,188 772,205 L772,214 C772,220 768,225 762,225 L700,225 A60,60 0 0 0 580,225 L260,225 A60,60 0 0 0 140,225 L62,225 C54,225 48,219 48,211 Z" fill="url(#paint)"/>
-            <path d="M48,198 C48,183 56,172 82,168 C140,162 200,158 252,151 C300,129 350,117 410,115 C462,114 502,124 542,147 C602,157 680,163 736,171 C761,175 772,188 772,205 L772,214 C772,220 768,225 762,225 L700,225 A60,60 0 0 0 580,225 L260,225 A60,60 0 0 0 140,225 L62,225 C54,225 48,219 48,211 Z" fill="url(#lower)"/>
-            <!-- glasshouse -->
-            <path d="M266,151 C308,131 354,122 410,121 C458,121 494,130 526,147 L514,151 L278,154 Z" fill="url(#glass)"/>
-            <path d="M282,149 C318,134 360,126 408,125" fill="none" stroke="#F2EDE4" stroke-opacity=".16" stroke-width="1.2"/>
-            <path d="M462,124 L452,152" stroke="#0a0a0a" stroke-width="4"/>
-            <!-- lines & highlights -->
-            <path d="M86,176 C280,163 560,160 744,177" fill="none" stroke="url(#shine)" stroke-width="2"/>
-            <path d="M100,202 C300,198 540,196 760,200" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>
-            <path d="M470,152 L462,223" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1"/>
-            <path d="M330,206 L380,206" stroke="#C9A96E" stroke-opacity=".55" stroke-width="1.2"/>
-            <path d="M736,175 L768,188" stroke="#F2EDE4" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M50,186 L76,179" stroke="#6a2020" stroke-opacity=".9" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M512,212 L556,212" stroke="#000" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
-            <!-- wheels -->
-            <use href="#wheel" x="200" y="225"/>
-            <use href="#wheel" x="640" y="225"/>
-          </svg>
+          <span class="stage-label">Aurelion · Atelier preview</span>
+          <div class="paint-stack">
+            <!-- One pre-coloured photo per paint; the active one fades in -->
+            <img class="paint-img is-on" data-paint="Champagne" src="images/paint-champagne.webp" alt="">
+            <img class="paint-img" data-paint="Obsidian" src="images/paint-obsidian.webp" alt="" loading="lazy">
+            <img class="paint-img" data-paint="Midnight Sapphire" src="images/paint-sapphire.webp" alt="" loading="lazy">
+            <img class="paint-img" data-paint="Bordeaux" src="images/paint-bordeaux.webp" alt="" loading="lazy">
+          </div>
+          <span class="wheel-chip" aria-hidden="true"></span>
           <svg class="interior-chip" viewBox="0 0 120 120" aria-hidden="true">
             <defs>
               <pattern id="quilt-s" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -1163,21 +1106,17 @@
 
   /* ---------------- Configurator ---------------- */
   var cfg = document.getElementById('configurator');
-  var stops = { paint: ['p0', 'p1', 'p2', 'p3'].map(function (id) { return document.getElementById(id); }),
-                wheel: ['w0', 'w1', 'w2'].map(function (id) { return document.getElementById(id); }) };
-  var spokesEls = document.querySelectorAll('.car .spokes');
-  var caliperEls = document.querySelectorAll('.car .caliper');
+  var paintImgs = document.querySelectorAll('.paint-img');
+  var wheelChip = document.querySelector('.wheel-chip');
   var leatherRect = document.querySelector('.interior-chip rect.base');
   var specText = document.getElementById('spec-text');
   function val(name) { return cfg.querySelector('input[name="' + name + '"]:checked'); }
   function applyConfig() {
     var p = val('paint'), l = val('leather'), w = val('wheel');
-    var pc = p.getAttribute('data-c').split(',');
-    stops.paint.forEach(function (s, i) { s.style.stopColor = pc[i]; });
+    // Cross-fade to the photo in the chosen paint
+    paintImgs.forEach(function (img) { img.classList.toggle('is-on', img.getAttribute('data-paint') === p.value); });
     var wc = w.getAttribute('data-c').split(',');
-    stops.wheel.forEach(function (s, i) { s.style.stopColor = wc[i]; });
-    spokesEls.forEach(function (g) { g.style.fill = wc[1]; });
-    caliperEls.forEach(function (g) { g.style.fill = wc[3]; });
+    wheelChip.style.background = 'radial-gradient(circle at 38% 34%, ' + wc[0] + ', ' + wc[1] + ' 60%, ' + wc[2] + ')';
     leatherRect.style.fill = l.getAttribute('data-c');
     document.getElementById('o-paint').textContent = p.value;
     document.getElementById('o-leather').textContent = l.value;
